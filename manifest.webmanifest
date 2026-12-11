@@ -1,0 +1,15 @@
+{
+  "name": "Atelier Luxe Email Composer",
+  "short_name": "AL Composer",
+  "description": "Offline B2B email composer for Atelier Luxe leather goods.",
+  "id": "/",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ebe7e1",
+  "theme_color": "#561a20",
+  "icons": [
+    { "src": "image/icon/icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "image/icon/icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier Luxe Email Composer</title>
+<link rel="icon" type="image/png" href="image/icon/favicon.png">
+<link rel="apple-touch-icon" href="image/icon/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#561a20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AL Composer">
+<style>
+:root{--ox:#561a20;--ox2:#6e2530;--tan:#b07a45;--ink:#1c1614;--stone:#ebe7e1;--card:#f9f7f3;--line:#cfc7bb;--mute:#74695e;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--stone);color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;background:var(--ox);color:#f2e6d4;padding:calc(12px + env(safe-area-inset-top)) 22px 12px;position:sticky;top:0;z-index:5;border-bottom:3px solid var(--tan)}
+header img{width:44px;height:44px;border-radius:10px;object-fit:cover}
+.brand{font:600 21px var(--serif);letter-spacing:.2em}
+.sub0{display:block;font-size:12.5px;color:#d9bf9b;letter-spacing:.02em;margin-top:1px}
+#install{margin-left:auto;border:1px solid #d9bf9b;background:transparent;color:#f2e6d4;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
+main{display:grid;grid-template-columns:410px 1fr;gap:22px;max-width:1320px;margin:0 auto;padding:22px;align-items:start}
+.panel{background:var(--card);border:2px dashed var(--line);outline:1px solid var(--card);border-radius:14px;padding:20px}
+h2{font:600 20px var(--serif);margin:0 0 4px}
+.lb{display:block;font-weight:650;margin:16px 0 6px}
+.hint{color:var(--mute);font-size:13px;margin:5px 0 0}
+textarea,select,input[type=text],input[type=email],input[type=tel]{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+textarea:focus,select:focus,input:focus,button:focus-visible{outline:2px solid var(--tan);outline-offset:1px}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:7px}
+.seg label,.chip{cursor:pointer;position:relative}
+.seg input,.chip input{position:absolute;opacity:0;pointer-events:none}
+.seg span,.chip span{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px;user-select:none}
+.seg input:checked+span,.chip input:checked+span{background:var(--ox);border-color:var(--ox);color:#fff}
+.seg input:focus-visible+span,.chip input:focus-visible+span{outline:2px solid var(--tan);outline-offset:1px}
+.ck{display:flex;gap:10px;align-items:center;margin:8px 0;cursor:pointer}
+.ck input{width:18px;height:18px;accent-color:var(--ox)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.go{width:100%;margin-top:20px;border:0;border-radius:11px;background:var(--ox);color:#fff;font:650 17px system-ui;padding:15px;cursor:pointer}
+.go:hover{background:var(--ox2)}
+#msg{color:#a3262f;font-weight:600;margin:10px 0 0;min-height:1em}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar b{font:600 18px var(--serif);margin-right:auto}
+button.sm{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;font:600 13.5px system-ui;cursor:pointer}
+button.sm:hover{border-color:var(--ox);color:var(--ox)}
+button.pri{background:var(--ox);border-color:var(--ox);color:#fff}
+button.pri:hover{background:var(--ox2);color:#fff}
+.card{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.ch{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.ch b{font:600 18px var(--serif)}
+.ch em{font-style:normal;color:var(--mute);font-size:13px}
+.card select{font-weight:600;margin-bottom:8px}
+.card textarea{resize:vertical;min-height:200px;line-height:1.6;font-size:14.5px;overflow:hidden}
+.act{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.empty{padding:50px 20px;text-align:center;color:var(--mute)}
+.empty h2{color:var(--ink)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 0 26px}
+.hidden{display:none!important}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:12px}.brand{font-size:17px}.sub0{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <img src="image/logo.png" alt="" onerror="this.style.display='none'">
+  <div><span class="brand">ATELIER LUXE</span><span class="sub0">B2B email composer, works offline</span></div>
+  <button id="install" class="hidden">Install app</button>
+</header>
+
+<main>
+<section class="panel" id="form">
+  <h2>Write to your next buyer</h2>
+  <label class="lb" for="cos">Company names, one per line</label>
+  <textarea id="cos" rows="6" placeholder="Company name&#10;Company name | Contact person&#10;Company name | Contact person | email@company.com"></textarea>
+  <p class="hint">Contact person and email are optional. Pasting rows from a spreadsheet works too.</p>
+
+  <label class="lb" for="type">They are a</label>
+  <select id="type">
+    <option value="retailer">Retailer or retail store</option>
+    <option value="boutique">Boutique</option>
+    <option value="concept">Multi-brand or concept store</option>
+    <option value="department">Department store</option>
+    <option value="brand">Fashion brand or label</option>
+    <option value="luxury">Luxury or designer label</option>
+    <option value="startup">Startup or emerging brand</option>
+    <option value="privatelabel">Private-label or OEM buyer</option>
+    <option value="wholesale">Wholesaler or distributor</option>
+    <option value="importer">Importer or export house</option>
+    <option value="sourcing">Sourcing agent or buying house</option>
+    <option value="reseller">Leather goods reseller</option>
+    <option value="biker">Motorcycle or biker-gear shop</option>
+    <option value="club">Motorcycle club or riding group</option>
+    <option value="online">Online store</option>
+    <option value="marketplace">Marketplace seller (Amazon, Etsy, eBay)</option>
+    <option value="gifting">Corporate gifting or promo company</option>
+    <option value="tailor">Tailor or custom clothing atelier</option>
+    <option value="costume">Costume, film or theatre wardrobe</option>
+  </select>
+
+  <span class="lb">Email type</span>
+  <div class="seg" id="mode">
+    <label><input type="radio" name="mode" value="intro" checked><span>First email</span></label>
+    <label><input type="radio" name="mode" value="follow"><span>Follow-up</span></label>
+    <label><input type="radio" name="mode" value="final"><span>Last reminder</span></label>
+  </div>
+
+  <span class="lb">What we offer them</span>
+  <div class="chips" id="prods"></div>
+  <span class="lb">Leathers</span>
+  <div class="chips" id="mats"></div>
+
+  <span class="lb">Tone</span>
+  <div class="seg">
+    <label><input type="radio" name="tone" value="pro"><span>Professional</span></label>
+    <label><input type="radio" name="tone" value="warm" checked><span>Warm</span></label>
+    <label><input type="radio" name="tone" value="bold"><span>Bold</span></label>
+  </div>
+  <span class="lb">Length</span>
+  <div class="seg">
+    <label><input type="radio" name="len" value="short"><span>Short</span></label>
+    <label><input type="radio" name="len" value="standard" checked><span>Standard</span></label>
+    <label><input type="radio" name="len" value="detailed"><span>Detailed</span></label>
+  </div>
+
+  <label class="ck" style="margin-top:16px"><input type="checkbox" id="custom" checked> Mention custom and private-label work</label>
+  <label class="ck"><input type="checkbox" id="samples" checked> Mention samples</label>
+
+  <span class="lb">Send as</span>
+  <select id="sender">
+    <option>Ehaab Abdullah</option>
+    <option>Adill Butt</option>
+    <option>Ehaab Abdullah &amp; Adill Butt</option>
+  </select>
+  <div class="two" style="margin-top:8px">
+    <input type="tel" id="phone" placeholder="Phone or WhatsApp" aria-label="Phone or WhatsApp">
+    <input type="email" id="mail" placeholder="Your email" aria-label="Your email">
+  </div>
+  <button class="go" id="gen">Write the emails</button>
+  <p id="msg" role="alert"></p>
+</section>
+
+<section id="results">
+  <div class="bar hidden" id="bar">
+    <b id="count"></b>
+    <button class="sm" id="shuffle">Apply settings and reword all</button>
+    <button class="sm" id="copyAll">Copy all</button>
+    <button class="sm pri" id="dl">Download .txt</button>
+  </div>
+  <div id="out"><div class="empty"><h2>Your emails appear here</h2><p>Add company names on the left and press Write the emails.<br>Every email gets its own wording, so none read like copies.</p></div></div>
+</section>
+</main>
+<footer>Atelier Luxe, leather goods in every material</footer>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const WEB="https://www.atelierluxe.live/",IG="https://www.instagram.com/atelierluxe.live/",FB="https://www.facebook.com/atelierluxee.live";
+const PRODS=["Jackets","Biker jackets","Biker suits","Wallets","Belts","Bags","Accessories"];
+const MATS=["Full Grain Cow Leather","Top Grain Cow Leather","Genuine Cow Leather","Sheep Leather (Lambskin)","Goat Leather","Buffalo Leather","Crocodile Leather","Python Snake Leather","Ostrich Leather","Pigskin Leather","Deer Leather","Camel Leather","Suede Leather","Nubuck Leather","PU Leather","Vegan Leather"];
+const MATDEF=MATS.slice(0,7),SYN=["PU Leather","Vegan Leather"];
+const KIND={retailer:"retail business",boutique:"boutique",concept:"multi-brand store",department:"department store",brand:"fashion brand",luxury:"luxury label",startup:"emerging brand",privatelabel:"private-label business",wholesale:"wholesale business",importer:"import and export business",sourcing:"sourcing business",reseller:"reselling business",biker:"motorcycle and biker-gear business",club:"riding club",online:"online store",marketplace:"marketplace store",gifting:"corporate gifting business",tailor:"tailoring atelier",costume:"wardrobe and costume business"};
+const art=k=>(/^[aeiou]/i.test(k)?"an ":"a ")+k;
+const chips=(id,a,n,def)=>{$(id).innerHTML=a.map(v=>'<label class="chip"><input type="checkbox" name="'+n+'" value="'+v+'"'+(!def||def.indexOf(v)>-1?' checked':'')+'><span>'+v+'</span></label>').join("");};
+chips("#prods",PRODS,"prods");chips("#mats",MATS,"mats",MATDEF);
+
+/* ---------- writing engine ---------- */
+function rng(a){return function(){let t=a+=0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+const PLAN={
+ intro:{short:["hook","moq","cta","ask"],standard:["hook","who","range","moq","trust","cust","cta","ask","close"],detailed:["hook","who","range","bul","trust","cust","cta","ask","close"]},
+ follow:{short:["hook","moq","cta","ask"],standard:["hook","who","range","moq","trust","cta","ask"],detailed:["hook","who","range","bul","trust","cust","cta","ask","close"]},
+ final:{short:["hook","moq","cta","ask"],standard:["hook","range","moq","cta","ask"],detailed:["hook","who","range","bul","trust","cta","ask"]}
+};
+function leathers(sel){
+ const g=sel.filter(x=>SYN.indexOf(x)<0),syn=sel.filter(x=>SYN.indexOf(x)>-1).map(x=>x.replace(" Leather","").replace("Vegan","vegan"));
+ const cow=g.filter(x=>/Cow/.test(x)).map(x=>x.replace(" Cow Leather","").toLowerCase());
+ const rest=g.filter(x=>!/Cow/.test(x)).map(x=>x.replace(/ Leather.*$/,"").toLowerCase()+(/Sheep/.test(x)?" (lambskin)":""));
+ const items=(cow.length?[list(cow)+" cow"]:[]).concat(rest),sp=syn.length?", plus "+list(syn)+" leather alternatives":"";
+ if(!items.length)return"in "+list(syn)+" leather";
+ return items.length>6?"in a wide range of leathers, including "+items.slice(0,5).join(", ")+" and more"+sp:"in "+list(items)+" leather"+sp;
+}
+function build(e,o,n){
+ const r=rng(hash(e.co+o.mode+o.tone)+n*7919),pk=a=>a[Math.floor(r()*a.length)];
+ const co=e.co,kind=KIND[o.type];
+ const prods=o.prods.length?list(o.prods.map(x=>x.toLowerCase())):"leather jackets, wallets, belts and biker gear";
+ const LV=leathers(o.mats.length?o.mats:MATDEF),A=art(kind);
+ const T={pro:{hi:e.contact?"Dear "+e.contact+",":"Dear "+co+" team,",bye:"Kind regards,",close:"We would welcome the opportunity to work with you."},
+  warm:{hi:e.contact?"Hi "+e.contact+",":"Hello "+co+" team,",bye:"Warm regards,",close:"We would love to work with you and grow together."},
+  bold:{hi:e.contact?"Hi "+e.contact+",":"Hi "+co+" team,",bye:"Let's build something great,",close:"Let's make something your customers will love."}}[o.tone];
+ const hooks={
+  intro:[co+" caught our attention, and we believe our leather goods could be a great fit for your "+kind+".",
+   "I am writing because we would love to supply "+co+" with premium leather goods that your customers will want again and again.",
+   co+" is exactly the kind of "+kind+" we love working with, so I wanted to introduce ourselves personally."],
+  follow:["I wanted to follow up on my earlier email about Atelier Luxe and our leather goods for "+co+". I know inboxes get busy, so here is the short version.",
+   "Just a quick follow-up on my last message. I would hate for "+co+" to miss out on what we can offer."],
+  final:["This will be my last note. I would hate for "+co+" to miss out on very affordable MOQs for premium leather goods.",
+   "I will keep this brief, as this is my final follow-up for "+co+"."]};
+ const B={
+  hook:pk(hooks[o.mode]),
+  who:pk(["Atelier Luxe is run by Ehaab Abdullah and Adill Butt, partners in business and best friends. We care a lot about getting things right, so you deal with the two people who personally answer for every order.",
+   "Atelier Luxe is run by Ehaab Abdullah and Adill Butt together. We are best friends as well as business partners, so every order gets the personal attention of two people who take the work seriously.",
+   "Atelier Luxe is a two-partner business: Ehaab Abdullah and Adill Butt. We are serious about our work and passionate about everything we do, and as best friends we hold each other to a high standard on every order."]),
+  range:"We make "+prods+" "+LV+", so you can match the look, feel and price point your customers want.",
+  moq:pk(["Our biggest advantage for "+A+" like yours is very affordable MOQs. You can start small, test what sells, and reorder without tying up your cash in stock.",
+   "We keep our MOQs very affordable, so you can try new styles with low risk and grow your order as your customers respond."]),
+  bul:"Here is what working with us looks like:\n"+["Very affordable MOQs: start small, test what sells, reorder when it moves","Every material under one roof: "+LV.slice(3),
+   "One partner for everything, from jackets and biker suits to wallets and belts","Quantity-based pricing laid out on our website, with pictures and videos of every unit"].concat(o.custom?["Custom and private-label friendly"]:[],["A direct line to the owners, so decisions are fast and personal"]).map(x=>"•  "+x).join("\n"),
+  cust:[o.custom?pk(["If you have your own designs, sizes, colours or branding in mind, we are happy to discuss custom and private-label work.","We are also happy to discuss your own designs, colours and branding for private-label orders."]):"",o.samples?"We would be glad to talk through samples too.":""].filter(Boolean).join(" "),
+  cta:pk(["Our website lays it all out: detailed MOQs and quantity-based pricing, plus pictures and videos of every unit, so you can see exactly what we offer before we even speak.\n","Everything you need is on our website: our full catalogue, detailed MOQs and quantity-based pricing, and pictures and videos of each unit.\n"])+WEB+"\n\nYou can also follow our latest work on Instagram ("+IG+") and Facebook ("+FB+").",
+  ask:o.mode==="final"?"If the timing is not right, no problem at all, and you are always welcome to reach out when it suits you. If you would like to move ahead, just reply to this email and we will take it from there."
+   :pk(["If anything catches your eye, just reply to this email and we will take it from there. Would a short call this week suit you?","Reply with the pieces you like and we will take it from there."]),
+  trust:pk({
+   pro:["We build long-term relationships rather than one-off orders. Once you are our client, you stay our client, and we run our business with that in mind.","Consistency matters to us above all: we aim to earn every reorder through quality, honest communication and reliable follow-through."],
+   warm:["For us, once you are a client, you are a client for good. We would much rather earn your reorders than chase one-off orders.","We look after the people who trust us. Your first order gets the same care as your tenth, because we want you with us for the long run."],
+   bold:["Once a client, always a client: that is how we run Atelier Luxe. We earn the reorder, every time.","We are not here for a one-off order. We are here to be the supplier you stop looking around for."]}[o.tone]),
+  close:T.close};
+ const parts=PLAN[o.mode][o.len].map(k=>B[k]).filter(Boolean);
+ const two=o.sender.indexOf("&")>-1;
+ const sig=[T.bye,"",o.sender,(two?"Partners":"Partner")+", Atelier Luxe",o.phone?"Phone / WhatsApp: "+o.phone:null,o.mail||null,WEB].filter(v=>v!==null);
+ let body=T.hi+"\n\n"+parts.join("\n\n")+"\n\n"+sig.join("\n");
+ if(o.len==="detailed")body+="\n\nP.S. The fastest way to see our work is Instagram: "+IG;
+ const S={intro:["Premium leather goods with very affordable MOQs for "+co,"Partnering with "+co+": jackets, wallets, belts and biker gear","Low MOQs, every leather: Atelier Luxe x "+co,"A leather manufacturing partner for "+co,"Catalogue for "+co+": Atelier Luxe leather goods","A long-term leather partner for "+co],
+  follow:["Following up: Atelier Luxe x "+co,"Quick follow-up on our leather catalogue for "+co,"Did you get a chance to see our catalogue, "+co+"?","Very affordable MOQs, still open for "+co,"Checking in: leather goods for "+co],
+  final:["Last note from Atelier Luxe, "+co,"Should I close the file on "+co+"?","One last thing for "+co+": our leather catalogue","Closing the loop: Atelier Luxe x "+co,"Final follow-up: leather goods for "+co]}[o.mode];
+ return{subjects:S,pick:Math.floor(r()*S.length),body:body};
+}
+
+/* ---------- inputs ---------- */
+function opts(){const v=n=>$$("input[name="+n+"]:checked").map(x=>x.value);
+ return{type:$("#type").value,mode:v("mode")[0],tone:v("tone")[0],len:v("len")[0],prods:v("prods"),mats:v("mats"),custom:$("#custom").checked,samples:$("#samples").checked,sender:$("#sender").value,phone:$("#phone").value.trim(),mail:$("#mail").value.trim()};}
+function parse(){return $("#cos").value.split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
+ const p=l.split(/\t|\|/).map(x=>x.trim()),em=p.find(x=>/^\S+@\S+\.\S+$/.test(x))||"",rest=p.filter(x=>x!==em);
+ return{co:rest[0]||"",contact:rest[1]||"",to:em};}).filter(e=>e.co);}
+function save(){try{localStorage.setItem("alx2",JSON.stringify(Object.assign({cos:$("#cos").value},opts())));}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem("alx2")||"null");if(!s)return;
+ if(s.cos)$("#cos").value=s.cos;
+ ["type","sender"].forEach(k=>{if(s[k])$("#"+k).value=s[k];});
+ ["phone","mail"].forEach(k=>{$("#"+k).value=s[k]||"";});
+ ["mode","tone","len"].forEach(k=>{if(s[k])$$("input[name="+k+"]").forEach(x=>{x.checked=x.value===s[k];});});
+ if(s.prods)$$("input[name=prods]").forEach(x=>{x.checked=s.prods.indexOf(x.value)>-1;});
+ if(s.mats)$$("input[name=mats]").forEach(x=>{x.checked=s.mats.indexOf(x.value)>-1;});
+ if(typeof s.custom==="boolean")$("#custom").checked=s.custom;
+ if(typeof s.samples==="boolean")$("#samples").checked=s.samples;
+}catch(e){}}
+
+/* ---------- results ---------- */
+let entries=[];
+const fit=t=>{t.style.height="auto";t.style.height=Math.max(200,t.scrollHeight+4)+"px";};
+async function copy(t,btn){
+ try{await navigator.clipboard.writeText(t);}catch(e){const x=document.createElement("textarea");x.value=t;document.body.appendChild(x);x.select();try{document.execCommand("copy");}catch(_){}x.remove();}
+ if(btn){const o=btn.textContent;btn.textContent="Copied";setTimeout(()=>{btn.textContent=o;},1200);}
+}
+function card(it){
+ const d=document.createElement("article");d.className="card";
+ d.innerHTML='<div class="ch"><b></b><em></em></div><select class="sub" aria-label="Subject line"></select><textarea class="bd" spellcheck="true" aria-label="Email text"></textarea><div class="act"><button class="sm" data-a="cs">Copy subject</button><button class="sm" data-a="cb">Copy email</button><button class="sm pri" data-a="ca">Copy subject and email</button><button class="sm" data-a="mt">Open in email app</button><button class="sm" data-a="gm">Open in Gmail</button><button class="sm" data-a="rg">New wording</button></div>';
+ const sel=d.querySelector(".sub"),bd=d.querySelector(".bd");
+ d.querySelector("b").textContent=it.e.co;
+ d.querySelector("em").textContent=[it.e.contact,it.e.to].filter(Boolean).join(", ");
+ it.fill=()=>{const r=build(it.e,opts(),it.n);sel.textContent="";r.subjects.forEach(s=>sel.add(new Option(s,s)));sel.selectedIndex=r.pick;bd.value=r.body;fit(bd);};
+ it.get=()=>({s:sel.value,b:bd.value});
+ it.fill();bd.oninput=()=>fit(bd);
+ d.onclick=ev=>{const a=ev.target.dataset&&ev.target.dataset.a;if(!a)return;const g=it.get(),enc=encodeURIComponent;
+  if(a==="cs")copy(g.s,ev.target);
+  else if(a==="cb")copy(g.b,ev.target);
+  else if(a==="ca")copy(g.s+"\n\n"+g.b,ev.target);
+  else if(a==="mt")location.href="mailto:"+it.e.to+"?subject="+enc(g.s)+"&body="+enc(g.b.replace(/\n/g,"\r\n"));
+  else if(a==="gm")window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+enc(it.e.to)+"&su="+enc(g.s)+"&body="+enc(g.b),"_blank","noopener");
+  else if(a==="rg"){it.n++;it.fill();}};
+ return d;
+}
+function draw(){
+ const box=$("#out");box.textContent="";
+ entries.forEach(it=>box.appendChild(card(it)));
+ $$("#out textarea").forEach(fit);
+ $("#bar").classList.remove("hidden");
+ $("#count").textContent=entries.length+(entries.length===1?" email ready":" emails ready");
+}
+function gen(){
+ const es=parse();
+ if(!es.length){$("#msg").textContent="Add at least one company name, then press Write the emails.";return;}
+ $("#msg").textContent="";
+ entries=es.map(e=>({e:e,n:0}));draw();save();
+ if(innerWidth<900)$("#results").scrollIntoView({behavior:"smooth"});
+}
+const all=()=>entries.map(it=>{const g=it.get();return"TO: "+it.e.co+(it.e.to?" <"+it.e.to+">":"")+"\nSUBJECT: "+g.s+"\n\n"+g.b;}).join("\n\n"+"=".repeat(60)+"\n\n");
+$("#gen").onclick=gen;
+$("#shuffle").onclick=()=>{entries.forEach(it=>{it.n++;it.fill();});$$("#out textarea").forEach(fit);save();};
+$("#copyAll").onclick=e=>copy(all(),e.target);
+$("#dl").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([all()],{type:"text/plain"}));a.download="atelier-luxe-emails.txt";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),3000);};
+["#sender","#phone","#mail"].forEach(i=>{$(i).onchange=save;});
+
+/* ---------- offline and install ---------- */
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){navigator.serviceWorker.register("sw.js").catch(()=>{});}
+let dp=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#install").classList.remove("hidden");});
+$("#install").onclick=async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice;}catch(e){}dp=null;$("#install").classList.add("hidden");};
+addEventListener("appinstalled",()=>$("#install").classList.add("hidden"));
+load();
+})();
+</script>
+</body>
+</html>

@@ -129,8 +129,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:6px 0 26px}
   <span class="lb">Send as</span>
   <select id="sender">
     <option>Ehaab Abdullah</option>
-    <option>Adill Butt</option>
-    <option>Ehaab Abdullah &amp; Adill Butt</option>
+    <option>Adil Butt</option>
+    <option>Ehaab Abdullah &amp; Adil Butt</option>
   </select>
   <div class="two" style="margin-top:8px">
     <input type="tel" id="phone" placeholder="Phone or WhatsApp" aria-label="Phone or WhatsApp">
@@ -200,9 +200,9 @@ function build(e,o,n){
    "I will keep this brief, as this is my final follow-up for "+co+"."]};
  const B={
   hook:pk(hooks[o.mode]),
-  who:pk(["Atelier Luxe is run by Ehaab Abdullah and Adill Butt, partners in business and best friends. We care a lot about getting things right, so you deal with the two people who personally answer for every order.",
-   "Atelier Luxe is run by Ehaab Abdullah and Adill Butt together. We are best friends as well as business partners, so every order gets the personal attention of two people who take the work seriously.",
-   "Atelier Luxe is a two-partner business: Ehaab Abdullah and Adill Butt. We are serious about our work and passionate about everything we do, and as best friends we hold each other to a high standard on every order."]),
+  who:pk(["Atelier Luxe is run by Ehaab Abdullah and Adil Butt, partners in business and best friends. We care a lot about getting things right, so you deal with the two people who personally answer for every order.",
+   "Atelier Luxe is run by Ehaab Abdullah and Adil Butt together. We are best friends as well as business partners, so every order gets the personal attention of two people who take the work seriously.",
+   "Atelier Luxe is a two-partner business: Ehaab Abdullah and Adil Butt. We are serious about our work and passionate about everything we do, and as best friends we hold each other to a high standard on every order."]),
   range:"We make "+prods+" "+LV+", so you can match the look, feel and price point your customers want.",
   moq:pk(["Our biggest advantage for "+A+" like yours is very affordable MOQs. You can start small, test what sells, and reorder without tying up your cash in stock.",
    "We keep our MOQs very affordable, so you can try new styles with low risk and grow your order as your customers respond."]),
@@ -237,7 +237,8 @@ function parse(){return $("#cos").value.split(/\n/).map(l=>l.trim()).filter(Bool
 function save(){try{localStorage.setItem("alx2",JSON.stringify(Object.assign({cos:$("#cos").value},opts())));}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem("alx2")||"null");if(!s)return;
  if(s.cos)$("#cos").value=s.cos;
- ["type","sender"].forEach(k=>{if(s[k])$("#"+k).value=s[k];});
+ if(s.sender)s.sender=s.sender.replace("Adill","Adil");
+ ["type","sender"].forEach(k=>{if(s[k]&&[].some.call($("#"+k).options,o=>o.value===s[k]))$("#"+k).value=s[k];});
  ["phone","mail"].forEach(k=>{$("#"+k).value=s[k]||"";});
  ["mode","tone","len"].forEach(k=>{if(s[k])$$("input[name="+k+"]").forEach(x=>{x.checked=x.value===s[k];});});
  if(s.prods)$$("input[name=prods]").forEach(x=>{x.checked=s.prods.indexOf(x.value)>-1;});

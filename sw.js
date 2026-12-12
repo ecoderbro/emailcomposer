@@ -1,5 +1,5 @@
 /* Caches the whole app so it works offline. Bump CACHE (v1 -> v2) after you change files. */
-const CACHE = "alx-composer-v3";
+const CACHE = "alx-composer-v4";
 const ASSETS = ["./", "index.html", "manifest.webmanifest", "image/logo.png", "image/icon/icon.png", "image/icon/favicon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => {})))).then(() => self.skipWaiting()));
